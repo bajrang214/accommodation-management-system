@@ -65,30 +65,4 @@ class Property extends Model
     {
         return $this->hasMany(Role::class);
     }
-
-    /**
-     * Modules available for delegation in this property.
-     */
-    public function modules(): BelongsToMany
-    {
-        return $this->belongsToMany(
-            Module::class,
-            'property_module_permissions'
-        )
-            ->withPivot('permission_id')
-            ->withTimestamps();
-    }
-
-    /**
-     * Permissions available for delegation in this property.
-     */
-    public function permissions(): BelongsToMany
-    {
-        return $this->belongsToMany(
-            Permission::class,
-            'property_module_permissions'
-        )
-            ->withPivot('module_id')
-            ->withTimestamps();
-    }
 }

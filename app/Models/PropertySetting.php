@@ -34,6 +34,9 @@ class PropertySetting extends Model
         ];
     }
 
+    /**
+     * Property to which these settings belong.
+     */
     public function property(): BelongsTo
     {
         return $this->belongsTo(Property::class);

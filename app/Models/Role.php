@@ -19,11 +19,17 @@ class Role extends Model
         'status',
     ];
 
+    /**
+     * Property to which this role belongs.
+     */
     public function property(): BelongsTo
     {
         return $this->belongsTo(Property::class);
     }
 
+    /**
+     * Users assigned to this role.
+     */
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'property_user')
@@ -31,26 +37,6 @@ class Role extends Model
                 'property_id',
                 'status',
             ])
-            ->withTimestamps();
-    }
-
-    public function permissions(): BelongsToMany
-    {
-        return $this->belongsToMany(
-            Permission::class,
-            'role_permissions'
-        )
-            ->withPivot('module_id')
-            ->withTimestamps();
-    }
-
-    public function modules(): BelongsToMany
-    {
-        return $this->belongsToMany(
-            Module::class,
-            'role_permissions'
-        )
-            ->withPivot('permission_id')
             ->withTimestamps();
     }
 }
